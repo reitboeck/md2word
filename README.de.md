@@ -483,6 +483,54 @@ unter Windows entstehen, das macOS-Programm auf einem Mac. Für alle drei
 Plattformen in einem Rutsch braucht es eine CI mit passenden Runnern (etwa
 GitHub Actions mit `windows-latest`, `macos-latest` und `ubuntu-latest`).
 
+### Ein macOS-Installationspaket
+
+Um md2word jemandem zu geben, der sich mit Python nicht befassen soll, packt
+`make_pkg.py` die Verzeichnisvariante in ein `.pkg`:
+
+```bash
+python3 make_pkg.py
+```
+
+Das Ergebnis ist `dist/md2word-1.0.0-macos-<arch>.pkg`, rund 21 MB. Installiert
+wird
+
+```
+/usr/local/lib/md2word/     das Bundle
+/usr/local/bin/md2word      ein relativer Symlink darauf
+```
+
+sodass der Befehl danach im `PATH` liegt. Das Skript prüft sein eigenes
+Ergebnis: Es packt das Paket wieder aus, kontrolliert, dass Programm, Symlink
+und die zur Laufzeit nötigen Datendateien enthalten sind, und konvertiert ein
+Testdokument mit dem Programm direkt aus dem Paketinhalt.
+
+**Das Paket gilt nur für eine Architektur.** Ein auf Apple Silicon gebautes
+läuft nicht auf einem Intel-Mac – PyInstaller kann nicht für fremde
+Architekturen bauen, jede braucht ihr eigenes Paket.
+
+**Unsignierte Pakete brauchen einen Umweg.** Ohne Developer-ID-Zertifikat
+verweigert Gatekeeper den Doppelklick. Entweder Rechtsklick auf die Datei und
+*Öffnen* wählen, oder im Terminal installieren:
+
+```bash
+sudo installer -pkg md2word-1.0.0-macos-arm64.pkg -target /
+```
+
+Für eine echte Weitergabe signieren und notarisieren:
+
+```bash
+python3 make_pkg.py --sign "Developer ID Installer: Name (TEAMID)"
+```
+
+danach `xcrun notarytool submit --wait` und `xcrun stapler staple`.
+
+Deinstallieren sind zwei Befehle, weil das Paket nichts anderes anlegt:
+
+```bash
+sudo rm -rf /usr/local/lib/md2word /usr/local/bin/md2word && sudo pkgutil --forget de.indianerbande.md2word
+```
+
 ### Warum unter macOS keine `.app`?
 
 Ein `.app`-Bundle ist für Programme mit Fenster gedacht. Beim Doppelklick

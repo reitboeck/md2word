@@ -475,6 +475,53 @@ Windows, the macOS executable on a Mac. To produce all three in one go you need
 CI with matching runners (GitHub Actions with `windows-latest`, `macos-latest`
 and `ubuntu-latest`, for example).
 
+### A macOS installer package
+
+For handing md2word to someone who should not have to think about Python at
+all, `make_pkg.py` wraps the directory build into a `.pkg`:
+
+```bash
+python3 make_pkg.py
+```
+
+The result is `dist/md2word-1.0.0-macos-<arch>.pkg`, about 21 MB. It installs
+
+```
+/usr/local/lib/md2word/     the bundle
+/usr/local/bin/md2word      a relative symlink into it
+```
+
+so the command is on the `PATH` afterwards. The script verifies its own output:
+it expands the package again, checks that the payload carries the executable,
+the symlink and the runtime data files, and converts a test document with the
+binary taken straight out of the payload.
+
+**The package is architecture-specific.** One built on Apple Silicon does not
+run on an Intel Mac — PyInstaller cannot cross-build, so each architecture needs
+its own package.
+
+**Unsigned packages need a detour.** Without a Developer ID certificate,
+Gatekeeper refuses a double-click. Either right-click the file and choose
+*Open*, or install from the terminal:
+
+```bash
+sudo installer -pkg md2word-1.0.0-macos-arm64.pkg -target /
+```
+
+For real distribution, sign and notarise:
+
+```bash
+python3 make_pkg.py --sign "Developer ID Installer: Name (TEAMID)"
+```
+
+followed by `xcrun notarytool submit --wait` and `xcrun stapler staple`.
+
+Uninstalling is two commands, since the package writes nothing else:
+
+```bash
+sudo rm -rf /usr/local/lib/md2word /usr/local/bin/md2word && sudo pkgutil --forget de.indianerbande.md2word
+```
+
 ### Why no `.app` on macOS?
 
 An `.app` bundle is meant for windowed programs. Double-clicking one starts it
