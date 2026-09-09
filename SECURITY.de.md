@@ -3,7 +3,7 @@
 [English](SECURITY.md) | [Deutsch](SECURITY.de.md)
 
 
-Diese Seite beschreibt die beobachteten Grenzen des lokalen Konverters. Sie ist kein Sicherheitsaudit und keine Zusage einer überwachten Meldestelle oder Reaktionsfrist.
+Diese Seite beschreibt die beobachteten Grenzen des lokalen Konverters. Sie ist kein Sicherheitsaudit und keine Zusage einer Reaktionsfrist.
 
 ## Vertrauensgrenzen
 
@@ -11,10 +11,10 @@ Markdown kann lokale Dateien als Bilder referenzieren, auch außerhalb seines ei
 
 `--no-remote-images` unterbindet den direkten Remote-Bildpfad. Es isoliert weder lokale Dateien noch sämtliche Ressourcen einer optionalen SVG-Verarbeitung. `--strip-html` entfernt rohe HTML-Tokens und ist keine Sandbox. Für einen Dienst mit fremden Uploads müssen Dateisystem-, Netzwerk- und Ressourcenbegrenzung außerhalb des Konverters entworfen und geprüft werden.
 
-Mit `--force` muss das Ziel von der Quelle verschieden sein. Der aktuelle Schutz verhindert nicht zuverlässig das Überschreiben der Quelle, wenn sie als Ziel angegeben wird. Dieser Befund steht in der [Aufgabenliste](docs/engineering/roadmap.md).
+Die CLI weist ein Ziel zurück, das auf die Quelle zeigt, auch über Symlinks oder Hardlinks und bevor `--force` greift. Niedrigere Python-Funktionen speichern direkt zum übergebenen Ziel; wer sie aufruft, bleibt für sichere Pfade verantwortlich.
 
-## Ein Problem vertraulich abstimmen
+## Eine Schwachstelle vertraulich melden
 
-Veröffentliche keine sensiblen Beispieldateien, Zugangsdaten oder ausnutzbaren Details in einem öffentlichen Issue. Die Paketmetadaten nennen `md2word@indianerbande.de` als Projektkontakt. Frage dort zunächst ohne vertrauliche Anhänge nach einem geeigneten privaten Meldeweg. Die Erreichbarkeit, Verschlüsselung und Überwachung dieser Adresse wurden hier nicht überprüft. Eine aktivierte private GitHub-Meldestelle ist ebenfalls nicht verifiziert und wird daher nicht als verfügbar beworben.
+Veröffentliche keine sensiblen Beispieldateien, Zugangsdaten oder ausnutzbaren Details in einem öffentlichen Issue. Nutze die [private Schwachstellenmeldung von GitHub](https://github.com/indianerbande/md2word/security/advisories/new). GitHub beschränkt den Bericht auf die meldende Person und die Repository-Verantwortlichen. Die Paketmetadaten nennen außerdem `md2word@indianerbande.de` als Projektkontakt; sende dorthin keine vertraulichen Anhänge, bevor ein geschützter Übertragungsweg vereinbart ist.
 
-Für einen vereinbarten privaten Bericht sind Version/Commit, Betriebssystem, genauer Aufruf, Auswirkungen und eine möglichst kleine synthetische Reproduktion hilfreich. Für ältere Versionen, Reaktionszeiten oder bereitgestellte Korrekturpakete besteht in dieser Dokumentation keine Wartungszusage. Der [Projektstatus](docs/de/project-status.md) beschreibt den geprüften Quellstand.
+Hilfreich sind Version/Commit, Betriebssystem, genauer Aufruf, Auswirkungen und eine möglichst kleine synthetische Reproduktion. Für ältere Versionen, Reaktionszeiten oder bereitgestellte Korrekturpakete besteht in dieser Dokumentation keine Wartungszusage. Der [Projektstatus](docs/de/project-status.md) beschreibt den geprüften Quellstand.

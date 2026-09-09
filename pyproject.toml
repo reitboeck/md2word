@@ -1,21 +1,21 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "md2word"
-version = "1.0.0"
+version = "1.0.1"
 description = "Command-line tool that converts Markdown into Microsoft Word (.docx) documents"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Jürgen Reitböck", email = "md2word@indianerbande.de" }]
 keywords = ["markdown", "docx", "word", "converter", "cli", "ooxml"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: End Users/Desktop",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
@@ -47,6 +47,7 @@ dependencies = [
 svg = ["cairosvg>=2.7"]
 dev = ["pytest>=7.4", "pyinstaller>=6.0"]
 build = ["pyinstaller>=6.0"]
+release = ["build>=1.2", "twine>=5.0"]
 
 [project.scripts]
 md2word = "md2word.cli:main"
@@ -56,6 +57,7 @@ Homepage = "https://github.com/indianerbande/md2word"
 Documentation = "https://github.com/indianerbande/md2word#readme"
 Source = "https://github.com/indianerbande/md2word"
 Issues = "https://github.com/indianerbande/md2word/issues"
+Security = "https://github.com/indianerbande/md2word/security/advisories/new"
 
 [tool.setuptools]
 packages = ["md2word"]

@@ -7,7 +7,7 @@ md2word turns Markdown files into **editable Word documents**, with styles, tabl
 
 For authors, technical writers and teams who maintain text sources and deliver Word files.
 
-**Source version 1.0.0.** See [project status](docs/en/project-status.md) for capabilities, evidence and boundaries. The repository includes build tools; a local package does not establish a published download.
+**Source version 1.0.1.** See [project status](docs/en/project-status.md) for capabilities, evidence and boundaries. The repository includes build tools; a local package does not establish a published download.
 
 ## From Markdown to Word
 
@@ -36,7 +36,7 @@ The result is `build/examples/report-en.docx`. Existing targets are skipped; `--
 - Optional metadata, title page, contents and page-number fields.
 - Reference templates and multiple individual conversions in one invocation.
 
-Contents and page fields need evaluation in the viewing application. Complex LaTeX and arbitrary HTML/CSS pages are not fully supported. [Troubleshooting](docs/en/troubleshooting.md) and [configuration](docs/en/configuration.md) explain further limits and known deviations.
+Contents and page fields need evaluation in the viewing application. Complex LaTeX and arbitrary HTML/CSS pages are not fully supported. [Troubleshooting](docs/en/troubleshooting.md) and [configuration](docs/en/configuration.md) explain further limits.
 
 ## Documentation
 

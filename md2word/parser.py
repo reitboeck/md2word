@@ -145,9 +145,13 @@ def markdown_to_html(text: str, config: Any = None) -> tuple[str, dict[str, Any]
     meta, body = split_front_matter(text)
     body = _mark_pagebreaks(body)
 
-    # The language decides the quotation marks; the front matter may set it,
-    # because it is read before rendering starts.
-    lang = str(meta.get("lang") or meta.get("language") or getattr(config, "lang", "en"))
+    # The language decides the quotation marks. An explicitly supplied CLI
+    # language has the same precedence here as it has in the final document
+    # configuration; otherwise front matter may select it.
+    if "lang" in getattr(config, "_explicit", set()):
+        lang = str(getattr(config, "lang", "en"))
+    else:
+        lang = str(meta.get("lang") or meta.get("language") or getattr(config, "lang", "en"))
     allow_html = not getattr(config, "strip_html", False)
 
     md = build_markdown(lang=lang, allow_html=allow_html)

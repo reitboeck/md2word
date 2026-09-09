@@ -73,6 +73,31 @@ def test_cli_option_beats_front_matter():
     config2 = Config(theme="modern")
     merged2 = _apply_front_matter(config2, {"theme": "classic"})
     assert merged2.theme == "classic"
+    assert merged2.body_font == THEMES["classic"]["body_font"]
+    assert merged2.heading_color == THEMES["classic"]["heading_color"]
+
+
+def test_front_matter_theme_keeps_explicit_font_override():
+    from md2word.converter import _apply_front_matter
+
+    config = Config(body_font="Georgia")
+    config._explicit = {"body_font"}
+    merged = _apply_front_matter(config, {"theme": "classic"})
+
+    assert merged.theme == "classic"
+    assert merged.body_font == "Georgia"
+    assert merged.heading_font == THEMES["classic"]["heading_font"]
+
+
+def test_front_matter_font_override_beats_its_theme():
+    from md2word.converter import _apply_front_matter
+
+    merged = _apply_front_matter(
+        Config(), {"theme": "classic", "body_font": "Georgia"}
+    )
+
+    assert merged.body_font == "Georgia"
+    assert merged.heading_font == THEMES["classic"]["heading_font"]
 
 
 def test_broken_front_matter_is_tolerated(doc):
@@ -252,6 +277,28 @@ def test_english_quotes(doc):
     assert "“Hello”" in document.paragraphs[0].text
 
 
+@pytest.mark.parametrize("front_matter_key", ["lang", "language"])
+def test_explicit_cli_language_beats_front_matter_for_quotes_and_document(
+    tmp_path, front_matter_key
+):
+    from md2word.cli import _explicit_options, build_parser, config_from_args
+    from md2word.converter import convert_text
+
+    argv = ["input.md", "--lang", "en-US"]
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    config = config_from_args(args, _explicit_options(argv, parser))
+    path = tmp_path / "language.docx"
+    convert_text(
+        f'---\n{front_matter_key}: de-DE\n---\n\n# Chapter\n\nShe said "Hello".',
+        str(path),
+        config,
+    )
+
+    document = Document(str(path))
+    assert "“Hello”" in " ".join(texts(document))
+
+
 @pytest.mark.parametrize(
     "lang, opening, closing",
     [
@@ -321,6 +368,31 @@ def test_reference_doc_gets_missing_styles(tmp_path, convert, assert_valid):
     assert_valid(path)
     document = Document(str(path))
     assert find_paragraph(document, "x = 1").style.style_id == st.S_CODE_BLOCK
+
+
+@pytest.mark.parametrize("new_note", [False, True])
+def test_reference_doc_discards_existing_footnotes(
+    tmp_path, convert, assert_valid, new_note
+):
+    from md2word.config import Config
+    from md2word.converter import convert_text
+
+    reference = tmp_path / "template-with-footnote.docx"
+    convert_text(
+        "Template text[^old]\n\n[^old]: Confidential old footnote.",
+        str(reference),
+        Config(),
+    )
+    markdown = "New body[^new]\n\n[^new]: New note." if new_note else "New body."
+
+    path, _ = convert(markdown, reference_doc=str(reference))
+
+    assert_valid(path)
+    with zipfile.ZipFile(path) as package:
+        footnotes = etree.fromstring(package.read("word/footnotes.xml"))
+    text = " ".join(node.text or "" for node in footnotes.iter(w("t")))
+    assert "Confidential old footnote" not in text
+    assert ("New note" in text) is new_note
 
 
 def test_missing_reference_doc_raises(convert):

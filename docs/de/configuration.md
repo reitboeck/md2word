@@ -2,11 +2,11 @@
 
 [English](../en/configuration.md) | [Deutsch](../de/configuration.md)
 
-[YAML-Front-Matter](#yaml-front-matter) · [Vollständige Schlüssel und Typen](#vollständige-schlüssel-und-typen) · [Vorrang und bekannte Abweichungen](#vorrang-und-bekannte-abweichungen)
+[YAML-Front-Matter](#yaml-front-matter) · [Vollständige Schlüssel und Typen](#vollständige-schlüssel-und-typen) · [Vorrang](#vorrang)
 
 ## YAML-Front-Matter
 
-Metadaten und ausgewählte Layoutoptionen lassen sich im YAML-Block am Dateianfang speichern. Verwende das Schema zusätzlich auf der CLI, etwa `--theme modern`; die bekannten Vorrangabweichungen sind weiter unten beschrieben:
+Metadaten und ausgewählte Layoutoptionen lassen sich im YAML-Block am Dateianfang speichern:
 
 ```markdown
 ---
@@ -40,7 +40,7 @@ Erkannte Optionen: `toc`, `toc_depth`, `toc_title`, `title_page`,
 
 Unbekannte Schlüssel werden stillschweigend ignoriert – eigene Projektfelder
 stören also nicht. Was auf der Kommandozeile ausdrücklich angegeben wird,
-hat bei der abschließenden Konfiguration Vorrang. Die unten beschriebenen Abweichungen gelten für Schema und Parser-Sprache.
+hat bei der abschließenden Konfiguration Vorrang.
 
 ## Vollständige Schlüssel und Typen
 
@@ -55,14 +55,9 @@ hat bei der abschließenden Konfiguration Vorrang. Die unten beschriebenen Abwei
 
 Ränder, `reference_doc`, `math_mode`, `footnote_mode`, `download_images`, `line_spacing`, Farben und `code_font_size` gehören **nicht** zur YAML-Freigabeliste. Verwende dafür die vorhandenen CLI-Optionen. Ein Feld in der Python-Klasse `Config` ist nicht automatisch ein YAML-Schlüssel.
 
-## Vorrang und bekannte Abweichungen
+## Vorrang
 
-Die Konfiguration übernimmt akzeptierte Front-Matter-Werte, soweit das zugehörige Feld nicht explizit auf der CLI gesetzt wurde. Einzelränder schlagen `--margin`. Vorhandene Referenzformatvorlagen behalten ihre Definition auch bei Schriftoptionen auf der CLI.
-
-Zwei Abweichungen sind am Quellstand vom 9. September 2026 reproduziert:
-
-1. **Schema im Front Matter:** `theme: classic` ändert den Schemanamen, ersetzt aber die bereits gesetzten Standardschriften und Farben nicht vollständig. Verwende `--theme classic`.
-2. **Sprache:** Der Markdown-Parser liest `lang`/`language` vor der abschließenden CLI-Vorrangprüfung. Bei `lang: de-DE` und `--lang en-US` bleiben Anführungszeichen deutsch, während Dokumenttexte Englisch verwenden können. Setze die Sprache an einer Stelle oder in beiden identisch.
+Die Konfiguration übernimmt akzeptierte Front-Matter-Werte, soweit das zugehörige Feld nicht explizit auf der CLI gesetzt wurde. Das gilt auch für eindeutige, von argparse akzeptierte Abkürzungen langer Optionen. Ein Schema aus dem Front Matter liefert seine Farb- und Schriftwerte; ausdrücklich im selben YAML-Block gesetzte Schrift- und Farbwerte überschreiben diese Palette. Explizite CLI-Werte für Schrift, Farbe, Schema und Sprache haben abschließend Vorrang, auch für typografische Anführungszeichen. Einzelränder schlagen `--margin`. Vorhandene Referenzformatvorlagen behalten ihre Definition auch bei Schriftoptionen auf der CLI.
 
 Unbekannte oder nicht konvertierbare Optionswerte werden ohne Warnung als Zusatzdaten abgelegt. Ungültiges YAML kann zu leeren Metadaten führen. Ein erfolgreicher Aufruf ist deshalb keine Validierung deiner Konfiguration. Prüfe Titel, Layout und Warnungen am Ergebnis. Für Schalter fehlen allgemeine negative CLI-Gegenstücke wie `--no-toc`; ändere `toc: false` im Front Matter.
 

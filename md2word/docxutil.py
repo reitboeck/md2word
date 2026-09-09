@@ -523,9 +523,9 @@ class FootnoteStore:
     # -- construction ------------------------------------------------------
     def _ensure_part(self) -> XmlPart:
         document_part = self._document.part
-        for rel in document_part.rels.values():
-            if rel.reltype == RT.FOOTNOTES and not rel.is_external:
-                return rel.target_part
+        existing = footnotes_part(self._document)
+        if existing is not None:
+            return existing
 
         element = parse_xml(_FOOTNOTES_SKELETON.encode("utf-8"))
         part = XmlPart(
@@ -626,6 +626,42 @@ class FootnoteStore:
     @property
     def used(self) -> bool:
         return self._next_id > 1
+
+
+def footnotes_part(document: Any) -> XmlPart | None:
+    """Return an editable footnotes part, upgrading python-docx's generic part.
+
+    python-docx does not register a dedicated loader for footnotes, so a part
+    read from an existing document is a plain ``Part`` without an XML element.
+    Replacing the relationship target with ``XmlPart`` makes it editable and
+    keeps the original package relationship intact.
+    """
+    for rel in document.part.rels.values():
+        if rel.reltype != RT.FOOTNOTES or rel.is_external:
+            continue
+        part = rel.target_part
+        if isinstance(part, XmlPart):
+            return part
+        editable = XmlPart.load(
+            part.partname,
+            part.content_type,
+            part.blob,
+            document.part.package,
+        )
+        rel._target = editable
+        return editable
+    return None
+
+
+def clear_footnote_content(document: Any) -> None:
+    """Remove content footnotes inherited from a reference document."""
+    part = footnotes_part(document)
+    if part is None:
+        return
+    for node in list(part.element.findall(qn("w:footnote"))):
+        footnote_id = node.get(qn("w:id"))
+        if footnote_id not in {"-1", "0"}:
+            part.element.remove(node)
 
 
 # ----------------------------------------------------------------------

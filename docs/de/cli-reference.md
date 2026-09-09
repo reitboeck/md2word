@@ -119,9 +119,9 @@ Ohne Zieloption entsteht `<name>.docx` neben der Eingabe. Bei `-` als Eingabe is
 | `1` | Mindestens eine Eingabe fehlt, wurde übersprungen oder scheiterte |
 | `2` | Aufruffehler oder keine Eingabe |
 
-Ein Stapel läuft nach einem Dateifehler weiter. `--quiet` unterdrückt Statuszeilen, nicht Fehler oder Hinweise. `--verbose` ergänzt bei Konvertierungsfehlern den Stacktrace. Verwende vollständige Optionsnamen; nur diese sind für die dokumentierten Vorrangregeln geprüft.
+Ein Stapel läuft nach einem Dateifehler weiter. `--quiet` unterdrückt Statuszeilen, nicht Fehler oder Hinweise. `--verbose` ergänzt bei Konvertierungsfehlern den Stacktrace. Verwende in Skripten der Klarheit halber vollständige Optionsnamen. Eindeutige, von argparse akzeptierte Abkürzungen langer Optionen gelten bei den Vorrangregeln als explizite Werte.
 
-**Zielpfad prüfen:** Verwende immer eine eigene `.docx`-Zieldatei. Mit `--force` darf das Ziel niemals auf die Markdown-Quelle zeigen, auch nicht über einen Symlink. Der aktuelle Überschreibschutz ist dafür nicht ausreichend.
+**Zielschutz:** Die CLI weist ein Ziel zurück, das auf die Markdown-Quelle zeigt, auch über einen Symlink oder Hardlink und bevor `--force` greift.
 
 Die erlaubten YAML-Schlüssel sind eine eigene, kleinere Menge: siehe [Konfiguration](configuration.md). `--help` zeigt die aktuelle CLI.
 

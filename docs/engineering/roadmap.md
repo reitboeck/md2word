@@ -1,36 +1,35 @@
 # md2word engineering backlog
 
-Inspected 9 September 2026. This is a prioritized record of findings and review work, not a feature schedule. The documentation revision does not repair conversion logic.
+Inspected 9 September 2026. This is a prioritized record of findings and review work, not a feature schedule.
 
-## Source preservation before overwrite
+## Completed for source version 1.0.1
 
-**Priority: high.** In `cli.main`, the source/target identity check is inside the branch that runs only when `--force` is absent. Supplying the input as the forced output therefore reaches the write path.
+- Source/target identity is rejected before overwrite handling, with and without `--force`, including symlink and hard-link aliases. Regression tests preserve the source bytes.
+- A front-matter theme now supplies its palette while explicit YAML and CLI font/colour overrides retain precedence.
+- Explicit CLI language now controls both parser typography and generated document strings; `lang` and `language` aliases are covered.
+- Unique long-option abbreviations accepted by argparse now count as explicit CLI values during configuration merging.
+- Existing non-separator footnotes are removed from reference-document content, and generic footnote package parts are upgraded before processing.
+- Representative direct and reference-based outputs were inspected in Microsoft Word 16.112.3 after updating fields.
+- GitHub private vulnerability reporting is enabled and linked from the security policy.
 
-Acceptance: reject equal source/target identities before saving, with and without `--force`, including symlink and hard-link aliases. Preserve source bytes and test batch behavior. Update the CLI reference after the repair. Until then, always select a separate `.docx` output.
-
-## Configuration consistency
-
-**Priority: medium.** Reproduced with source 1.0.0 during this revision:
-
-- `theme: classic` in YAML leaves the body font at Calibri because the initial default palette is already populated. Acceptance: an explicitly selected YAML theme supplies its defaults, while intentional font/colour overrides retain their precedence. Include reference-style cases.
-- YAML `lang: de-DE` with CLI `--lang en-US` produces German smart quotes despite the CLI language setting. Acceptance: resolve the effective language once for parser typography and generated document text; test aliases and CLI precedence.
-
-Also investigate abbreviated CLI options and invalid/unknown YAML diagnostics. These are follow-up review areas, not reproduced repairs. Avoid silently tightening the accepted input contract without documenting the change.
+Regression coverage and public references were updated with the repairs. Invalid or unknown YAML diagnostics remain a possible usability improvement; avoid silently tightening the accepted input contract without documenting a future change.
 
 ## Distribution readiness
 
-Completed: commit `b8d2fff` adds the [MIT license text](../../LICENSE), matching the declared license. Remaining distribution work:
+Completed: the [MIT license text](../../LICENSE) matches package metadata; all declared Python versions passed in Linux containers; the current macOS/Python suite passed; Word review and the private security channel are complete. Wheel, source archive, standalone bundle and macOS package were rebuilt and inspected. The exact wheel passed a clean install/conversion, and the package payload passed installation, execution and removal on an isolated APFS volume.
 
-- Establish an explicit supported platform/Python matrix through fresh checks on target environments.
-- Rebuild packages from the intended source revision and test installation/removal on a separate target.
+Remaining distribution work:
+
+- Add native Windows and Intel macOS evidence when those targets are available.
+- Exercise the macOS Installer engine and receipt removal on a separate administrator-authorized system; the isolated payload test cannot create a real receipt.
 - Complete signing/notarization and publish verified hashes only as part of an authorized release.
-- Confirm an actual private security-reporting channel before advertising one.
+- Select and verify an owned Python distribution name before PyPI publication. The normalized name [`md2word`](https://pypi.org/project/md2word/) belongs to a different project, so these artifacts must not be uploaded there.
 
 Acceptance: each release statement links to dated evidence and distinguishes source, built package, installed package and public availability.
 
 ## Document compatibility and resource boundaries
 
-Inspect representative output in Microsoft Word, including contents updates, native footnotes, equations and reference styles. Record application/font versions. Assess image resource limits and path/network boundaries before exposing conversion to untrusted uploads in a service. The current local CLI is not documented as a sandbox.
+Assess image resource limits and path/network boundaries before exposing conversion to untrusted uploads in a service. The current local CLI is not documented as a sandbox.
 
 ## Documentation maintenance
 

@@ -7,7 +7,7 @@ md2word verwandelt Markdown-Dateien in **bearbeitbare Word-Dokumente**: mit Form
 
 Für Autoren, technische Redaktionen und Teams, die ihre Quellen als Text pflegen und Ergebnisse als Word-Dateien weitergeben möchten.
 
-**Quellversion 1.0.0.** Funktionen, Prüfumfang und Grenzen beschreibt der [Projektstatus](docs/de/project-status.md). Das Repository enthält Build-Werkzeuge; ein vorhandenes lokales Paket ist kein Nachweis eines veröffentlichten Downloads.
+**Quellversion 1.0.1.** Funktionen, Prüfumfang und Grenzen beschreibt der [Projektstatus](docs/de/project-status.md). Das Repository enthält Build-Werkzeuge; ein vorhandenes lokales Paket ist kein Nachweis eines veröffentlichten Downloads.
 
 ## Von Markdown zu Word
 
@@ -36,7 +36,7 @@ Das Ergebnis liegt unter `build/examples/report-de.docx`. Vorhandene Ziele werde
 - Metadaten, Titelblatt, Inhaltsverzeichnis und Seitenzahlfelder nach Bedarf.
 - Eigene Vorlagen und mehrere Einzelkonvertierungen in einem Aufruf.
 
-Inhaltsverzeichnis und Seitenfelder müssen im Textprogramm ausgewertet werden. Komplexes LaTeX und beliebige HTML/CSS-Seiten sind nicht vollständig abgedeckt. Die [Fehlerhilfe](docs/de/troubleshooting.md) und [Konfigurationsreferenz](docs/de/configuration.md) erklären weitere Grenzen und bekannte Abweichungen.
+Inhaltsverzeichnis und Seitenfelder müssen im Textprogramm ausgewertet werden. Komplexes LaTeX und beliebige HTML/CSS-Seiten sind nicht vollständig abgedeckt. Die [Fehlerhilfe](docs/de/troubleshooting.md) und [Konfigurationsreferenz](docs/de/configuration.md) erklären weitere Grenzen.
 
 ## Dokumentation
 

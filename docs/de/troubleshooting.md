@@ -7,7 +7,7 @@ Beginne mit `md2word --version` und wiederhole einen fehlgeschlagenen Aufruf mit
 
 ## Das Ziel existiert schon
 
-Das Programm überspringt vorhandene Dateien und meldet insgesamt Code `1`. Wähle einen neuen Namen oder nutze bewusst `--force`. Stapelverarbeitung verbindet keine Dateien; gleiche Basisnamen brauchen getrennte Ziele. Gib niemals die Quelldatei als erzwungenes Ziel an.
+Das Programm überspringt vorhandene Dateien und meldet insgesamt Code `1`. Wähle einen neuen Namen oder nutze bewusst `--force`. Stapelverarbeitung verbindet keine Dateien; gleiche Basisnamen brauchen getrennte Ziele. Ein Ziel, das auf die Quelle zeigt, wird immer abgewiesen, auch über Symlinks oder Hardlinks.
 
 ## Das Inhaltsverzeichnis zeigt keine Seiten
 
@@ -15,7 +15,7 @@ Das Verzeichnis enthält eine Word-Feldfunktion. Das Textprogramm muss sie auswe
 
 ## Schrift oder Layout sehen anders aus
 
-Prüfe zuerst, ob die gewählten Schriften auf dem betrachtenden Rechner vorhanden sind. md2word nennt die Schriften in den Formatvorlagen, bettet aber keine Schriftdateien ein. Bei `--reference-doc` behalten bestehende Formatvorlagen ihre Definition. Setze ein Farbschema auf der CLI, etwa `--theme classic`; die bekannte Front-Matter-Abweichung steht unter [Konfiguration](configuration.md).
+Prüfe zuerst, ob die gewählten Schriften auf dem betrachtenden Rechner vorhanden sind. md2word nennt die Schriften in den Formatvorlagen, bettet aber keine Schriftdateien ein. Bei `--reference-doc` behalten bestehende Formatvorlagen ihre Definition. Kontrolliere das wirksame Schema und mögliche Schriftüberschreibungen in der [Konfiguration](configuration.md).
 
 ## Ein Bild fehlt
 
@@ -27,7 +27,7 @@ Verwende `$x^2$` oder einen eigenen `$$`-Block. Bei Inline-Formeln dürfen direk
 
 ## Sprache oder YAML greifen nicht
 
-Der YAML-Block muss am Anfang der Datei stehen. Verwende nur die [erlaubten Schlüssel](configuration.md), echte YAML-Schalter und vollständige CLI-Optionsnamen. Unbekannte Schlüssel erzeugen keine Warnung. Vermeide unterschiedliche Sprachwerte in CLI und Front Matter.
+Der YAML-Block muss am Anfang der Datei stehen. Verwende nur die [erlaubten Schlüssel](configuration.md) und echte YAML-Schalter. Unbekannte Schlüssel erzeugen keine Warnung. Explizite CLI-Einstellungen haben Vorrang vor dem Front Matter.
 
 ## Word meldet ein beschädigtes Dokument
 

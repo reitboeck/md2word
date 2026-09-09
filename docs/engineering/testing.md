@@ -2,19 +2,25 @@
 
 ## Current checkpoint
 
-Documentation revision: 9 September 2026. Implementation baseline: `4ce2ee9`, version 1.0.0. The conversion implementation is unchanged by this revision.
+Release-readiness checkpoint: 9 September 2026. Source version: 1.0.1; this evidence accompanies the release-readiness commit.
 
 | Check | Environment and result | What it establishes |
 | --- | --- | --- |
-| `python3 -m pytest` | macOS, Python 3.14.6; 263 passed in seven test files | current automated regression suite |
+| `python3 -m pytest` | macOS ARM64, Python 3.14.6; 276 passed in seven test files | current automated regression suite |
+| Linux Python matrix | official `python:3.9-slim` through `python:3.14-slim` containers on an ARM64 Docker host; 276 passed per version | declared Python versions execute the complete source suite under Linux |
 | `python3 scripts/check_documentation.py` | local documentation pass | local links/anchors, language counterparts and CLI/YAML key coverage |
 | `python3 scripts/verify_examples.py` | local example pass | every declared example converts, package invariants hold and selected features exist |
 | Report previews | LibreOfficeDev 26.8.0.0.alpha0; German and English reports, one page each, both inspected | representative visual output in that renderer |
-| Microsoft Word | not rerun for this revision | no fresh native Word compatibility claim |
-| Standalone executable / installer | local artifacts exist; no fresh build/install during documentation work | existence only |
-| Windows / Linux / Intel Mac | not exercised in this revision | no new native platform evidence |
+| Microsoft Word | Word 16.112.3 on macOS; direct and reference-based review documents, every page inspected after updating fields | native rendering of title page, contents, page fields, table, OMML equation, footnote and reference styles |
+| Wheel and source archive | `python -m build`; `twine check` passed; exact final wheel installed in a fresh Python 3.14.6 environment outside the repository and converted the English report | Python artifact metadata, contents, clean installation and representative execution |
+| Standalone executable | macOS 26.6.2 ARM64, Python 3.14.6, PyInstaller 6.21.0; fresh directory build and built-in smoke conversion passed | host-specific bundle works directly from its build output |
+| macOS installer payload | fresh 22,192,980-byte ARM64 `.pkg`; expanded package checks passed; payload copied to an isolated APFS volume, version and conversion passed, then paths were removed and absence verified | packaged files, relative command link, runtime data, execution and payload removal |
+| Installer engine | `installer` correctly requested root authorization; no administrator password was supplied | actual Installer receipt creation and system removal were not exercised |
+| Signing and notarization | zero valid code-signing identities; package unsigned, embedded executable ad-hoc signed; `notarytool` 1.1.2 present but no submission attempted | public macOS trust chain remains blocked on authorized Apple credentials |
+| Dependency audit | `pip-audit` 2.10.1 against `requirements.txt`; no known vulnerabilities found | current public advisory data for the resolved runtime requirements |
+| Windows / Intel Mac | not exercised in this revision | no current native platform evidence |
 
-Historical Python 3.9.6 and packaging observations in the previous README are not fresh checks. Counts are dated observations and should be updated with the evidence, not treated as a required number of tests.
+Counts are dated observations and should be updated with the evidence, not treated as a required number of tests. The Linux matrix does not prove Windows behavior, Intel macOS packaging or identical document pagination.
 
 ## Automated suite
 
@@ -41,7 +47,7 @@ python3 scripts/check_documentation.py
 python3 scripts/verify_examples.py
 ```
 
-The checker walks project Markdown without requiring Git, parses actual Markdown links outside code examples, validates local targets and heading fragments, and checks reciprocal links between English/German counterparts. CLI option spellings and accepted front-matter keys must appear in their references. The check does not fetch external websites or determine translation quality. Negative checks during this revision deliberately broke a file link, heading target, reciprocal language link, CLI option entry and YAML key entry; each failed as expected. Removing the required image from a disposable example edit also made example verification fail. All temporary edits were restored.
+The checker walks project Markdown without requiring Git, parses actual Markdown links outside code examples, validates local targets and heading fragments, and checks reciprocal links between English/German counterparts. CLI option spellings and accepted front-matter keys must appear in their references. Runtime dependency names must agree between `pyproject.toml` and `requirements.txt`. The check does not fetch external websites or determine translation quality. Negative checks during this revision deliberately broke a file link, heading target, reciprocal language link, CLI option entry, YAML key entry and runtime dependency entry; each failed as expected. Removing the required image from a disposable example edit also made example verification fail. All temporary edits were restored.
 
 Example verification writes into a temporary directory by default. Use `--output-dir build/examples` to keep generated documents. It invokes the project CLI, checks package invariants, and verifies expected tables, equations, footnotes and images where declared. Existing output files are rejected; choose an empty directory. Generated Word files are ignored by Git, while Markdown sources and reviewed PNG previews are maintained.
 

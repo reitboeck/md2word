@@ -52,7 +52,7 @@ not as a flexible plugin chain. The order matters in several places:
 
 | Step | Has to come first because … |
 |:-----|:----------------------------|
-| Extract front matter | … the parser reads the language before HTML rendering; the final configuration merge happens afterwards |
+| Extract front matter | … parser typography must resolve the explicit CLI language or the YAML language before HTML rendering; the full configuration merge follows |
 | `apply_styles` | … the renderer assigns styles by `styleId`; a missing one is a `KeyError` |
 | `enable_heading_numbering` | … it modifies the heading styles that are only *used* afterwards |
 | Title page and TOC | … they belong at the start, and python-docx can only append |
@@ -157,9 +157,10 @@ nothing from the project and can be tested in isolation.
 ### 4.1 Front matter before the parser
 
 The YAML block is stripped by a regex in `parser.split_front_matter` **before**
-markdown-it sees the text. There is a concrete reason: the language from the
-front matter determines which quotation marks the typographer inserts. Reading
-the front matter only after parsing would leave those characters already decided.
+markdown-it sees the text. There is a concrete reason: an explicit CLI language,
+or otherwise the language from front matter, determines which quotation marks
+the typographer inserts. Reading the front matter only after parsing would leave
+those characters already decided.
 
 `mdit_py_plugins.front_matter` is still enabled — as a safety net for files whose
 block the regex misses. The plugin at least swallows it rather than emitting it
@@ -895,12 +896,12 @@ instead of producing something Word cannot read.
 
 ## Current implementation caveats
 
-This architecture text preserves the detailed implementation explanation from the original SPEC. The [behavior specification](specification.md) and dated [backlog](roadmap.md) make known deviations explicit:
+This architecture text preserves the detailed implementation explanation from the original SPEC. The [behavior specification](specification.md) and dated [backlog](roadmap.md) make boundaries and remaining work explicit:
 
-- `markdown_to_html` reads the language from front matter before `_apply_front_matter` applies CLI precedence. The parser and document language can therefore disagree.
-- `Config.__post_init__` fills theme fonts and colours before front matter is merged. Later `apply_theme` only fills empty fields; it does not reset the palette.
+- Parser typography resolves an explicitly supplied CLI language before consulting front matter, matching the final document-language precedence.
+- A theme selected in front matter applies its palette, while explicit YAML or CLI font and colour fields keep their documented precedence.
 - Existing reference styles are preserved. Explicit page and margin options can modify section layout; a margin override updates the entire margin group.
-- The CLI’s `--force` path does not protect a source used as its own target. Callers must keep input and output distinct until this is fixed.
+- The CLI compares source and target identity before overwrite handling, including symlink and hard-link aliases.
 - Native footnotes and the collected text section produced by endnotes mode are different output structures.
 
 For packaging, [building from source](../en/build-from-source.md) describes the current `make_pkg.py` workflow in addition to PyInstaller. Earlier size/timing observations in this architecture text are historical measurements, not current release evidence.

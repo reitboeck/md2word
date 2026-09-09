@@ -16,7 +16,8 @@ Für den ersten Einsatz beginne mit der Installation und dem kurzen Beispiel. F�
 | Reifegrad und offene Grenzen beurteilen | [Projektstatus](project-status.md) |
 | Plattformnachweise einordnen | [Plattformen](platforms.md) |
 | Programm und Installer selbst bauen | [Build-Anleitung](build-from-source.md) |
-| Änderungen an Version 1.0.0 nachvollziehen | [Versionshinweise](releases/1.0.0.md) |
+| Änderungen an Version 1.0.1 nachvollziehen | [Versionshinweise](releases/1.0.1.md) |
+| Vorherigen Quellstand nachlesen | [Hinweise zu Version 1.0.0](releases/1.0.0.md) |
 
 ## Am Projekt mitarbeiten
 

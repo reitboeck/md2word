@@ -3,7 +3,7 @@
 [English](SECURITY.md) | [Deutsch](SECURITY.de.md)
 
 
-This page describes observed boundaries of the local converter. It is not a security audit or a promise of a monitored reporting channel or response deadline.
+This page describes observed boundaries of the local converter. It is not a security audit or a promise of a response deadline.
 
 ## Trust boundaries
 
@@ -11,10 +11,10 @@ Markdown can reference local image files outside its own directory. Remote image
 
 `--no-remote-images` disables the direct remote-image path. It isolates neither local files nor every resource used by optional SVG processing. `--strip-html` removes raw HTML tokens; it is not a sandbox. A service accepting untrusted uploads needs separately designed and tested filesystem, network and resource limits.
 
-With `--force`, the target must differ from the source. Current protection does not reliably prevent overwriting the source when it is selected as the output. This finding is recorded in the [backlog](docs/engineering/roadmap.md).
+The CLI rejects an output that resolves to the source, including symlink and hard-link aliases, before applying `--force`. Lower-level Python functions save to their supplied target directly; callers using those functions remain responsible for choosing safe paths.
 
-## Arrange a private report
+## Report a vulnerability privately
 
-Do not post sensitive examples, credentials or exploitable details in a public issue. Package metadata lists `md2word@indianerbande.de` as the project contact. First ask that address for a suitable private reporting route, without confidential attachments. Reachability, encryption and monitoring of this address were not verified here. An enabled private GitHub reporting channel is also unverified and is not advertised as available.
+Do not post sensitive examples, credentials or exploitable details in a public issue. Use [GitHub private vulnerability reporting](https://github.com/indianerbande/md2word/security/advisories/new). GitHub restricts the report to the reporter and repository maintainers. Package metadata also lists `md2word@indianerbande.de` as the project contact; do not send confidential attachments there without first agreeing on a protected transfer route.
 
-Once a private route is agreed, useful report details include version/commit, operating system, exact command, impact and a minimal synthetic reproduction. This documentation makes no maintenance commitment for older versions, response deadlines or correction packages. [Project status](docs/en/project-status.md) identifies the checked source baseline.
+Useful report details include version/commit, operating system, exact command, impact and a minimal synthetic reproduction. This documentation makes no maintenance commitment for older versions, response deadlines or correction packages. [Project status](docs/en/project-status.md) identifies the checked source baseline.

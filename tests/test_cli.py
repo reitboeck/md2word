@@ -75,6 +75,35 @@ def test_force_overwrites(workdir):
     assert (workdir / "a.docx").read_bytes()[:2] == b"PK"
 
 
+@pytest.mark.parametrize("force", [False, True])
+def test_source_cannot_be_its_own_target(workdir, capsys, force):
+    source = write(workdir / "source.md", "# Must survive\n")
+    original = source.read_bytes()
+    argv = ["source.md", "-o", "source.md"]
+    if force:
+        argv.append("--force")
+
+    assert main(argv) == 1
+    assert source.read_bytes() == original
+    assert "source and target are the same file" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("link_kind", ["symlink", "hardlink"])
+def test_force_rejects_alias_of_source(workdir, capsys, link_kind):
+    source = write(workdir / "source.md", "# Must survive\n")
+    alias = workdir / "alias.md"
+    if link_kind == "symlink":
+        alias.symlink_to(source)
+    else:
+        os.link(source, alias)
+    original = source.read_bytes()
+
+    assert main(["source.md", "-o", "alias.md", "--force"]) == 1
+    assert source.read_bytes() == original
+    assert alias.read_bytes() == original
+    assert "source and target are the same file" in capsys.readouterr().err
+
+
 def test_missing_input_reports_error(workdir, capsys):
     assert main(["missing.md"]) == 1
     assert "file not found" in capsys.readouterr().err
@@ -158,6 +187,15 @@ def test_explicit_flags_are_detected():
     assert "page_size" not in seen
 
 
+def test_abbreviated_long_option_is_still_explicit():
+    from md2word.cli import _explicit_options, build_parser
+
+    parser = build_parser()
+    args = parser.parse_args(["a.md", "--them", "modern"])
+    assert args.theme == "modern"
+    assert _explicit_options(["a.md", "--them", "modern"], parser) == {"theme"}
+
+
 def test_no_highlight_maps_to_config():
     from md2word.cli import _explicit_options, build_parser, config_from_args
 
@@ -172,6 +210,24 @@ def test_cli_metadata_overrides_front_matter(workdir):
     write(workdir / "a.md", "---\ntitle: From the front matter\n---\n\nText")
     main(["a.md", "--title", "From the command line"])
     assert Document(str(workdir / "a.docx")).core_properties.title == "From the command line"
+
+
+def test_front_matter_theme_applies_its_palette(workdir):
+    write(workdir / "a.md", "---\ntheme: classic\n---\n\n# Title\n\nText")
+
+    assert main(["a.md"]) == 0
+
+    document = Document(str(workdir / "a.docx"))
+    assert document.styles["Normal"].font.name == "Times New Roman"
+
+
+def test_abbreviated_cli_theme_beats_front_matter(workdir):
+    write(workdir / "a.md", "---\ntheme: classic\n---\n\n# Title\n\nText")
+
+    assert main(["a.md", "--them", "modern"]) == 0
+
+    document = Document(str(workdir / "a.docx"))
+    assert document.styles["Normal"].font.name == "Segoe UI"
 
 
 def test_pygments_style_derives_code_background():

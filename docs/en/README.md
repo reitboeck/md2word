@@ -16,7 +16,8 @@ For a first conversion, begin with installation and the short example. The user 
 | Assess maturity and known boundaries | [Project status](project-status.md) |
 | Understand platform evidence | [Platforms](platforms.md) |
 | Build the executable and installer | [Build guide](build-from-source.md) |
-| Trace version 1.0.0 changes | [Source notes](releases/1.0.0.md) |
+| Trace version 1.0.1 changes | [Source notes](releases/1.0.1.md) |
+| Review the previous source baseline | [Version 1.0.0 notes](releases/1.0.0.md) |
 
 ## Contribute
 

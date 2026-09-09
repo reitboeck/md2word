@@ -34,7 +34,7 @@ Auf macOS werden `pkgbuild` und `pkgutil` benötigt:
 python3 make_pkg.py --rebuild
 ```
 
-`--rebuild` baut das Programm neu. Ohne diese Option kann ein vorhandenes Bundle wiederverwendet werden. Das Ergebnis heißt `dist/md2word-1.0.0-macos-<arch>.pkg`. Das Skript packt es erneut aus, prüft das Programm, den relativen Befehls-Symlink und Laufzeitdaten und konvertiert mit dem entpackten Programm ein Testdokument.
+`--rebuild` baut das Programm neu. Ohne diese Option kann ein vorhandenes Bundle wiederverwendet werden. Für diesen Quellstand heißt das Ergebnis `dist/md2word-1.0.1-macos-<arch>.pkg`. Das Skript packt es erneut aus, prüft das Programm, den relativen Befehls-Symlink und Laufzeitdaten und konvertiert mit dem entpackten Programm ein Testdokument.
 
 | Pfad | Inhalt |
 | --- | --- |

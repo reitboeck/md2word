@@ -117,9 +117,9 @@ Without output options, `<name>.docx` is written beside the input. For `-`, the 
 | `1` | At least one input was missing, skipped or failed |
 | `2` | Invalid invocation or no input |
 
-A batch continues after a file fails. `--quiet` suppresses status lines, not errors or notes. `--verbose` adds a traceback for conversion failures. Use complete option names; these are the forms checked for documented precedence.
+A batch continues after a file fails. `--quiet` suppresses status lines, not errors or notes. `--verbose` adds a traceback for conversion failures. Use complete option names in scripts for clarity. Uniquely abbreviated long options accepted by argparse are treated as explicit values for configuration precedence.
 
-**Check the target:** Always use a separate `.docx` output. With `--force`, the target must never resolve to the Markdown source, including through a symlink. The current overwrite protection is insufficient for that case.
+**Target protection:** The CLI rejects an output that resolves to the Markdown source, including through a symlink or hard link, before applying `--force`.
 
 Accepted YAML keys form a separate, smaller set: see [configuration](configuration.md). `--help` displays the current CLI.
 

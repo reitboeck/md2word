@@ -3,7 +3,7 @@
 [English](../en/project-status.md) | [Deutsch](../de/project-status.md)
 
 
-**Source version 1.0.0, documentation dated 9 September 2026.** md2word is an implemented Markdown-to-Word converter with a local test suite and build tools. Its version number does not establish a published package download or validation on every target system.
+**Source version 1.0.1, checked 9 September 2026.** md2word is an implemented Markdown-to-Word converter with a local test suite and build tools. Its version number does not establish a published package download or validation on every target system.
 
 ## Implemented capabilities
 
@@ -11,16 +11,16 @@ Markdown paragraphs, headings, lists, tables, links, images, quotes, code, footn
 
 ## Current evidence
 
-The local suite on macOS with Python 3.14.6 has 263 passing tests in seven test files. This is a dated count, not a permanent target. Documentation and example checks, including the limits of visual inspection, are recorded in [testing](../engineering/testing.md).
+The complete suite has 276 passing tests on macOS with Python 3.14.6 and in Linux containers with Python 3.9 through 3.14. Microsoft Word 16.112.3 opened and rendered representative output, including updated contents, fields, a table, an equation, a native footnote and reused reference styles. This is dated evidence, not a permanent test-count target or a claim about every platform. Documentation and example checks are recorded in [testing](../engineering/testing.md).
 
-Commit `4ce2ee9` adds the macOS installer; `b8d2fff` adds the [MIT license text](../../LICENSE). Local build output includes an ARM64 package of about 21 MB. Its existence does not establish a fresh package check or publication. Remote release and upload state were not queried for this documentation pass.
+Commit `4ce2ee9` added the macOS installer; `b8d2fff` added the [MIT license text](../../LICENSE). Version 1.0.1 wheel, source archive, standalone ARM64 bundle and macOS package were freshly built and checked. The package payload ran on an isolated APFS target and was removed again; the Installer engine was blocked by its expected administrator-password requirement. GitHub private vulnerability reporting is enabled. No public release or tag existed when checked. Detailed build, installation and signing evidence is tracked separately in [testing](../engineering/testing.md).
 
 ## Known boundaries
 
-- Front-matter themes and CLI language precedence have the deviations described in [configuration](configuration.md).
-- A target used with `--force` must differ from the source; the existing protection does not reliably cover that case.
 - Endnotes mode produces collected text notes, not native Word endnotes.
 - Valid package structure does not establish full OOXML schema conformance or identical rendering in every text application.
+- Windows and Intel macOS have no current native test evidence.
+- The PyPI distribution name `md2word` is owned by a different project; publishing there requires a distinct owned distribution name.
 
 
 The [engineering backlog](../engineering/roadmap.md) records findings and acceptance criteria. It is not a schedule or a promise of additional features.

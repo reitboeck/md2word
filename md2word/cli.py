@@ -203,6 +203,14 @@ def _explicit_options(argv: Sequence[str], parser: argparse.ArgumentParser) -> s
     for token in argv:
         name = token.split("=", 1)[0]
         dest = long_options.get(name)
+        if dest is None and name.startswith("--"):
+            matches = [
+                candidate
+                for candidate in long_options
+                if candidate.startswith("--") and candidate.startswith(name)
+            ]
+            if len(matches) == 1:
+                dest = long_options[matches[0]]
         if dest:
             seen.add(_FIELD_MAP.get(dest, dest))
     return seen
@@ -295,6 +303,25 @@ def _output_path(input_path: str, args: argparse.Namespace) -> str:
     return os.path.join(os.path.dirname(os.path.abspath(input_path)), filename)
 
 
+def _same_file(source: str, target: str) -> bool:
+    """Return whether two paths identify the same filesystem entry.
+
+    ``samefile`` detects symlink and hard-link aliases when both entries exist.
+    The normalized real-path comparison also protects a target path that does
+    not exist yet.
+    """
+    if source == "-":
+        return False
+    try:
+        if os.path.samefile(source, target):
+            return True
+    except (FileNotFoundError, OSError):
+        pass
+    source_path = os.path.normcase(os.path.realpath(os.path.abspath(source)))
+    target_path = os.path.normcase(os.path.realpath(os.path.abspath(target)))
+    return source_path == target_path
+
+
 # ----------------------------------------------------------------------
 def main(argv: Sequence[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
@@ -338,14 +365,15 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         output_path = _output_path(input_path, args)
 
+        if _same_file(input_path, output_path):
+            print(
+                f"Error: source and target are the same file: {output_path}",
+                file=sys.stderr,
+            )
+            failures += 1
+            continue
+
         if os.path.exists(output_path) and not args.force:
-            if os.path.abspath(output_path) == os.path.abspath(input_path):
-                print(
-                    f"Error: source and target are the same file: {output_path}",
-                    file=sys.stderr,
-                )
-                failures += 1
-                continue
             print(
                 f"Skipped (already exists, use --force to overwrite): {output_path}",
                 file=sys.stderr,

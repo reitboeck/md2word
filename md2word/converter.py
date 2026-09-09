@@ -14,7 +14,7 @@ from docx.shared import Pt
 from md2word import docxutil as dx
 from md2word import i18n
 from md2word import styles as st
-from md2word.config import Config
+from md2word.config import DEFAULT_THEME, THEMES, Config
 from md2word.parser import markdown_to_html
 from md2word.renderer import DocxRenderer
 
@@ -175,6 +175,7 @@ def _create_document(config: Config) -> Any:
         if child.tag.endswith("}sectPr"):
             continue
         body.remove(child)
+    dx.clear_footnote_content(document)
     return document
 
 
@@ -214,7 +215,10 @@ def _apply_front_matter(config: Config, meta: dict[str, Any]) -> Config:
     updates["_extra"] = {**config._extra, **extra}
     result = replace(config, **updates)
     if "theme" in updates:
-        result.apply_theme(result.theme)
+        palette = THEMES.get(result.theme, THEMES[DEFAULT_THEME])
+        for field, value in palette.items():
+            if field not in result._explicit and field not in updates:
+                setattr(result, field, value)
     return result
 
 

@@ -39,7 +39,7 @@ Mit bereits installiertem pipx macht `pipx install .` den Befehl in einer eigene
 
 Ein PyInstaller-Bundle enthält die Python-Laufzeit. Auf dem Zielrechner ist dafür keine eigene Python-Installation nötig. Ein macOS-`.pkg` installiert das Bundle nach `/usr/local/lib/md2word/` und den Befehls-Symlink nach `/usr/local/bin/md2word`.
 
-Im lokalen Entwicklungsstand liegt ein unsigniertes ARM64-Paket. Das ist keine Zusage eines veröffentlichten Downloads. Architektur, Herkunft und Signatur eines erhaltenen Pakets müssen zum Zielrechner passen. Die Erstellung und die noch offenen Auslieferungsprüfungen stehen unter [Build](build-from-source.md) und [Projektstatus](project-status.md). Diese Anleitung verändert keine Gatekeeper- oder Unternehmensrichtlinien.
+Im lokalen Entwicklungsstand liegt ein frisch geprüftes, aber unsigniertes ARM64-Paket. Das ist keine Zusage eines veröffentlichten Downloads. Architektur, Herkunft und Signatur eines erhaltenen Pakets müssen zum Zielrechner passen. Die Erstellung und die noch offenen Auslieferungsprüfungen stehen unter [Build](build-from-source.md) und [Projektstatus](project-status.md). Diese Anleitung verändert keine Gatekeeper- oder Unternehmensrichtlinien.
 
 ## SVG als optionale Erweiterung
 

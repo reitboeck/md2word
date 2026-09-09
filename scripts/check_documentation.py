@@ -19,6 +19,12 @@ IGNORE = {'.git', '.venv', 'venv', 'build', 'dist', 'node_modules', '__pycache__
 MD = MarkdownIt('commonmark').enable('table').use(front_matter_plugin)
 
 
+def requirement_name(spec: str) -> str:
+    """Return the normalized distribution name at the start of a requirement."""
+    match = re.match(r'[A-Za-z0-9][A-Za-z0-9._-]*', spec.strip())
+    return match.group(0).lower().replace('_', '-') if match else ''
+
+
 def files(directory: Path):
     for item in sorted(directory.iterdir()):
         if item.is_symlink() or item.name in IGNORE:
@@ -109,6 +115,25 @@ def main() -> int:
         for key in sorted(set(_META_KEYS) | set(_OPTION_KEYS)):
             if f'`{key}`' not in configuration:
                 errors.append(f'{lang} configuration missing {key}')
+
+    project_text = (ROOT / 'pyproject.toml').read_text(encoding='utf-8')
+    dependency_block = re.search(r'(?ms)^dependencies\s*=\s*\[(.*?)^\]', project_text)
+    project_dependencies = {
+        requirement_name(spec)
+        for spec in re.findall(
+            r'^\s*"([^"]+)"', dependency_block.group(1) if dependency_block else '', re.M
+        )
+    }
+    requirements_text = (ROOT / 'requirements.txt').read_text(encoding='utf-8')
+    requirements_dependencies = {
+        requirement_name(line.split('#', 1)[0])
+        for line in requirements_text.splitlines()
+        if line.split('#', 1)[0].strip()
+    }
+    for name in sorted(project_dependencies - requirements_dependencies):
+        errors.append(f'requirements.txt missing runtime dependency {name}')
+    for name in sorted(requirements_dependencies - project_dependencies):
+        errors.append(f'pyproject.toml missing runtime dependency {name}')
     for error in errors:
         print(error, file=sys.stderr)
     print(f'{len(paths)} Markdown files, {link_count} local links, {len(pairs)} language pairs; {len(errors)} problems')

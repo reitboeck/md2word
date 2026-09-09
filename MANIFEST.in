@@ -1,0 +1,10 @@
+include LICENSE
+include README.md README.de.md
+include SECURITY.md SECURITY.de.md
+include CONTRIBUTING.md CONTRIBUTING.de.md
+include SPEC.md
+include requirements.txt md2word.spec make_exe.py make_pkg.py
+recursive-include docs *.md *.png
+recursive-include examples *.md *.png
+recursive-include scripts *.py
+recursive-include tests *.py

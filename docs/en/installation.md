@@ -39,7 +39,7 @@ With pipx already installed, `pipx install .` exposes the command through its ow
 
 A PyInstaller bundle includes the Python runtime, so the target machine needs no separate Python installation. A macOS `.pkg` installs the bundle to `/usr/local/lib/md2word/` and the command symlink to `/usr/local/bin/md2word`.
 
-An unsigned ARM64 package exists in the local development output. This is not a promise of a published download. Check that a received package has the appropriate architecture, provenance and signature for its destination. See [building](build-from-source.md) and [project status](project-status.md) for packaging and outstanding delivery checks. This guide does not change Gatekeeper or corporate policies.
+A freshly verified but unsigned ARM64 package exists in the local development output. This is not a promise of a published download. Check that a received package has the appropriate architecture, provenance and signature for its destination. See [building](build-from-source.md) and [project status](project-status.md) for packaging and outstanding delivery checks. This guide does not change Gatekeeper or corporate policies.
 
 ## Optional SVG support
 

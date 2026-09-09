@@ -15,6 +15,7 @@ The dependency declarations in [pyproject.toml](../../pyproject.toml) are author
 | CairoSVG, optional `svg` extra | SVG rasterization; requires native Cairo |
 | pytest, `dev` extra | Automated tests |
 | PyInstaller, `dev`/`build` extras | Standalone packaging |
+| build and Twine, `release` extra | wheel/source builds and metadata checks |
 
 The new documentation checker uses installed markdown-it-py and Python’s standard library. Example verification reuses project conversion and validation helpers. LibreOffice/Poppler are external visual-review tools, not dependencies of md2word conversion.
 

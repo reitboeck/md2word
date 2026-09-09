@@ -3,7 +3,7 @@
 [English](../en/project-status.md) | [Deutsch](../de/project-status.md)
 
 
-**Quellversion 1.0.0, Dokumentationsstand 9. September 2026.** md2word ist ein implementierter Markdown-zu-Word-Konverter mit lokaler Testsuite und Build-Werkzeugen. Die Versionsnummer ist keine Aussage über einen veröffentlichten Paketdownload oder die Prüfung sämtlicher Zielsysteme.
+**Quellversion 1.0.1, geprüft am 9. September 2026.** md2word ist ein implementierter Markdown-zu-Word-Konverter mit lokaler Testsuite und Build-Werkzeugen. Die Versionsnummer ist keine Aussage über einen veröffentlichten Paketdownload oder die Prüfung sämtlicher Zielsysteme.
 
 ## Vorhandene Funktionen
 
@@ -11,16 +11,16 @@ Markdown-Absätze, Überschriften, Listen, Tabellen, Links, Bilder, Zitate, Code
 
 ## Aktuell nachgewiesen
 
-Die lokale Testsuite mit Python 3.14.6 auf macOS enthält 263 bestandene Tests in sieben Testdateien. Das ist der datierte Prüfumfang, keine dauerhaft festgeschriebene Testzahl. Dokumentations- und Beispielprüfungen sowie die Abgrenzung der Sichtprüfung werden in der [Testdokumentation](../engineering/testing.md) geführt.
+Die vollständige Testsuite besteht auf macOS mit Python 3.14.6 und in Linux-Containern mit Python 3.9 bis 3.14 jeweils mit 276 Tests. Microsoft Word 16.112.3 öffnete und renderte repräsentative Ausgaben einschließlich aktualisiertem Inhaltsverzeichnis, Feldern, Tabelle, Formel, nativer Fußnote und wiederverwendeten Referenzformaten. Das ist ein datierter Nachweis, kein dauerhaftes Testzahlziel und keine Aussage über jede Plattform. Dokumentations- und Beispielprüfungen stehen in der [Testdokumentation](../engineering/testing.md).
 
-Commit `4ce2ee9` ergänzt den macOS-Installer; `b8d2fff` ergänzt den [MIT-Lizenztext](../../LICENSE). Lokale Build-Ausgaben enthalten ein ARM64-Paket von etwa 21 MB. Dessen bloße Existenz belegt keine frische Paketprüfung oder Veröffentlichung. Remote-Release- und Uploadstatus wurden für diese Dokumentation nicht abgefragt.
+Commit `4ce2ee9` ergänzte den macOS-Installer; `b8d2fff` ergänzte den [MIT-Lizenztext](../../LICENSE). Wheel, Quellarchiv, eigenständiges ARM64-Programm und macOS-Paket der Version 1.0.1 wurden frisch gebaut und geprüft. Der Paketinhalt lief auf einem isolierten APFS-Ziel und wurde wieder entfernt; der Installer-Prozess blieb an seiner erwarteten Administratorpasswort-Anforderung stehen. Die private GitHub-Schwachstellenmeldung ist aktiviert. Bei der Prüfung gab es keinen öffentlichen Release und keinen Tag. Detaillierte Build-, Installations- und Signierungsnachweise stehen in der [Testdokumentation](../engineering/testing.md).
 
 ## Bekannte Grenzen
 
-- YAML-Schema und CLI-Sprache haben die in der [Konfigurationsreferenz](configuration.md) beschriebenen Abweichungen.
-- Ein mit `--force` erzwungenes Ziel muss von der Quelle verschieden sein; der bestehende Schutz deckt diesen Fall nicht zuverlässig ab.
 - Endnotenmodus bedeutet gesammelte Textanmerkungen, keine nativen Word-Endnoten.
 - Eine valide Dokumentstruktur belegt keine vollständige OOXML-Schemakonformität und keine identische Darstellung in jedem Textprogramm.
+- Für Windows und Intel-macOS liegt kein aktueller nativer Testnachweis vor.
+- Der PyPI-Distributionsname `md2word` gehört einem anderen Projekt; eine Veröffentlichung dort benötigt einen eigenen, unterscheidbaren Distributionsnamen.
 
 
 Die [technische Aufgabenliste](../engineering/roadmap.md) hält Befunde und Abnahmekriterien fest. Sie ist keine Zusage für Termine oder neue Funktionen.

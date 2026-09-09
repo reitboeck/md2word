@@ -7,7 +7,7 @@ Start with `md2word --version` and repeat a failing command with `--verbose`. Re
 
 ## The output already exists
 
-Existing files are skipped and the overall exit code is `1`. Choose a new name or deliberately use `--force`. Batch conversion does not merge files; equal basenames need separate targets. Never use the source file as a forced output target.
+Existing files are skipped and the overall exit code is `1`. Choose a new name or deliberately use `--force`. Batch conversion does not merge files; equal basenames need separate targets. An output that resolves to the source is always rejected, including symlink and hard-link aliases.
 
 ## The table of contents has no page numbers
 
@@ -15,7 +15,7 @@ The contents are a Word field that the viewing application must evaluate. In Wor
 
 ## Fonts or layout differ
 
-First check whether the viewing machine has the selected fonts. md2word names fonts in styles but does not embed font files. Existing styles retain their definitions with `--reference-doc`. Select a theme on the CLI, for example `--theme classic`; see [configuration](configuration.md) for the known front-matter deviation.
+First check whether the viewing machine has the selected fonts. md2word names fonts in styles but does not embed font files. Existing styles retain their definitions with `--reference-doc`. Confirm the effective theme and any font overrides in [configuration](configuration.md).
 
 ## An image is missing
 
@@ -27,7 +27,7 @@ Use `$x^2$` or a separate `$$` block. Inline delimiters must touch their content
 
 ## Language or YAML settings do not apply
 
-The YAML block must be at the start of the file. Use only [accepted keys](configuration.md), real YAML booleans and complete CLI option names. Unknown keys do not produce warnings. Avoid different language values in the CLI and front matter.
+The YAML block must be at the start of the file. Use only [accepted keys](configuration.md) and real YAML booleans. Unknown keys do not produce warnings. Explicit CLI settings take precedence over front matter.
 
 ## Word reports a damaged document
 

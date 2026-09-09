@@ -7,14 +7,13 @@ Stand: 9. September 2026. „Deklariert“ bezeichnet eine Eigenschaft der Paket
 
 | Umgebung | Stand | Grenze |
 | --- | --- | --- |
-| Python ab 3.9 | in `pyproject.toml` deklariert | keine hier vollständig geprüfte Versionsmatrix |
-| macOS, Python 3.14.6 | lokale Testsuite geprüft | kein unabhängiger Zielrechner |
-| Python 3.9.6 | in älterer README als getestet vermerkt | bei dieser Dokumentationsarbeit nicht wiederholt |
-| macOS ARM64-Bundle und `.pkg` | lokale Ausgaben vorhanden | nicht frisch gebaut oder installiert; öffentliche Signierung nicht nachgewiesen |
+| Python 3.9–3.14 unter Linux | vollständige Suite in offiziellen `python:X-slim`-Containern geprüft; je 276 bestanden | Container-Nachweis auf einem ARM64-Docker-Host, keine native Desktop-Paketierung |
+| macOS ARM64, Python 3.14.6 | vollständige lokale Suite geprüft; 276 bestanden | Entwicklungsrechner, kein unabhängiges Ziel |
+| macOS 26.6.2 ARM64-Bundle und `.pkg` | frisch gebaut; Bundle, entpacktes Paket und Ausführung des Inhalts auf isoliertem Volume geprüft | Installer-Beleg nicht geprüft; Paket unsigniert und öffentliche Signierung nicht nachgewiesen |
 | macOS Intel | eigener passender Build erforderlich | kein aktueller Testnachweis in diesem Durchgang |
-| Windows und Linux | Python-/PyInstaller-Wege beschrieben | hier weder gebaut noch nativ geprüft |
+| Windows | Python-/PyInstaller-Wege beschrieben | hier nicht nativ geprüft |
 | LibreOffice-Vorschau | Beispielbilder aus dem Renderlauf | kein Microsoft-Word-Test |
-| Microsoft Word | Ziel ist bearbeitbares OOXML | native Sichtprüfung dieser Überarbeitung offen |
+| Microsoft Word 16.112.3 unter macOS | repräsentative direkte und referenzbasierte Dokumente nach Feldaktualisierung geprüft | eine Programmversion und die lokal verfügbaren Schriften |
 
 Betriebssystemunabhängiger Python-Code bedeutet nicht, dass Schriftverfügbarkeit, Paketierung oder Seitenumbrüche überall gleich sind. Erfasse bei einer neuen Prüfung die konkreten Versionen und die verwendeten Beispieldateien. Siehe [Testnachweise](../engineering/testing.md).
 

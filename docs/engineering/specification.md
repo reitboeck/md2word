@@ -1,6 +1,6 @@
 # md2word behavior specification
 
-Scope: source version 1.0.0, inspected 9 September 2026. This document describes the implemented contract and identifies deviations; it does not turn proposed repairs into completed work. The [architecture](architecture.md) explains how the contract is implemented.
+Scope: source version 1.0.1, inspected 9 September 2026. This document describes the implemented contract and its boundaries. The [architecture](architecture.md) explains how the contract is implemented.
 
 ## Product boundary
 
@@ -10,7 +10,7 @@ md2word is a local command-line converter from UTF-8 Markdown to `.docx`. It is 
 
 `convert_file` reads with `utf-8-sig`, accepting a BOM, and sets the image base directory from the source location. Standard input uses the working directory. The CLI expands supported glob patterns and processes inputs in sequence. Each source produces an independent output; duplicate basenames are not disambiguated automatically.
 
-The CLI skips existing outputs unless `--force` is supplied. Known defect: this override can allow the source itself to be overwritten. Use distinct paths; fixing this requires source/target identity checks before any write, including symlink and hard-link cases. The lower-level Python functions save directly and do not implement CLI overwrite protection.
+The CLI skips existing outputs unless `--force` is supplied. Before that decision it rejects an output that identifies the source, including normalized paths, symlinks and hard links. The lower-level Python functions save directly and do not implement CLI overwrite protection.
 
 Exit codes are `0` for completed processing, `1` when any input fails or is skipped, and `2` for argument errors or no input. Renderer warnings do not necessarily change the exit code. See [CLI reference](../en/cli-reference.md).
 
@@ -26,9 +26,9 @@ Math is converted from LaTeX to MathML and then OMML. Supported constructs becom
 
 The public CLI is defined by `build_parser` in `md2word/cli.py`. YAML accepts only `_META_KEYS` and `_OPTION_KEYS` in `converter.py`; Python `Config` contains additional fields. Aliases and defaults are listed in [configuration](../en/configuration.md). Unknown keys and invalid coercions do not currently produce user-facing diagnostics.
 
-The intended merge is explicit CLI values over accepted YAML values over defaults. Known exceptions are front-matter theme initialization and parser language precedence, documented with workarounds in the public reference. Full CLI option names are the documented interface; abbreviated argparse spellings are not a tested precedence contract.
+The merge is explicit CLI values over accepted YAML values over defaults. A YAML theme applies its palette before explicit YAML font or colour fields; explicit CLI settings retain final precedence. Parser typography uses the same effective language rule as the generated document. Full CLI option names remain the clearest interface for scripts; unique argparse abbreviations are recognized as explicit for precedence.
 
-A reference document contributes styles and final section properties after body removal. Existing styles are not overwritten by ordinary font settings. Explicit CLI page/margin settings can still change layout. A margin override sets the complete margin group, using configuration values for unspecified sides. Other package data can remain; the reference path is not a privacy scrub.
+A reference document contributes styles and final section properties after body removal. Existing body content and non-separator footnote definitions are discarded. Existing styles are not overwritten by ordinary font settings. Explicit CLI page/margin settings can still change layout. A margin override sets the complete margin group, using configuration values for unspecified sides. Other package data can remain; the reference path is not a privacy scrub.
 
 ## Images and external resources
 
