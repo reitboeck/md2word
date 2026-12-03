@@ -15,6 +15,6 @@ Die CLI weist ein Ziel zurück, das auf die Quelle zeigt, auch über Symlinks od
 
 ## Eine Schwachstelle vertraulich melden
 
-Veröffentliche keine sensiblen Beispieldateien, Zugangsdaten oder ausnutzbaren Details in einem öffentlichen Issue. Nutze die [private Schwachstellenmeldung von GitHub](https://github.com/indianerbande/md2word/security/advisories/new). GitHub beschränkt den Bericht auf die meldende Person und die Repository-Verantwortlichen. Die Paketmetadaten nennen außerdem `md2word@indianerbande.de` als Projektkontakt; sende dorthin keine vertraulichen Anhänge, bevor ein geschützter Übertragungsweg vereinbart ist.
+Veröffentliche keine sensiblen Beispieldateien, Zugangsdaten oder ausnutzbaren Details in einem öffentlichen Issue. Nutze die [private Schwachstellenmeldung von GitHub](https://github.com/reitboeck/md2word/security/advisories/new). GitHub beschränkt den Bericht auf die meldende Person und die Repository-Verantwortlichen. Die Paketmetadaten nennen außerdem `md2word@indianerbande.de` als Projektkontakt; sende dorthin keine vertraulichen Anhänge, bevor ein geschützter Übertragungsweg vereinbart ist.
 
 Hilfreich sind Version/Commit, Betriebssystem, genauer Aufruf, Auswirkungen und eine möglichst kleine synthetische Reproduktion. Für ältere Versionen, Reaktionszeiten oder bereitgestellte Korrekturpakete besteht in dieser Dokumentation keine Wartungszusage. Der [Projektstatus](docs/de/project-status.md) beschreibt den geprüften Quellstand.

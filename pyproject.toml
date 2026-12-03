@@ -53,11 +53,11 @@ release = ["build>=1.2", "twine>=5.0"]
 md2word = "md2word.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/indianerbande/md2word"
-Documentation = "https://github.com/indianerbande/md2word#readme"
-Source = "https://github.com/indianerbande/md2word"
-Issues = "https://github.com/indianerbande/md2word/issues"
-Security = "https://github.com/indianerbande/md2word/security/advisories/new"
+Homepage = "https://github.com/reitboeck/md2word"
+Documentation = "https://github.com/reitboeck/md2word#readme"
+Source = "https://github.com/reitboeck/md2word"
+Issues = "https://github.com/reitboeck/md2word/issues"
+Security = "https://github.com/reitboeck/md2word/security/advisories/new"
 
 [tool.setuptools]
 packages = ["md2word"]

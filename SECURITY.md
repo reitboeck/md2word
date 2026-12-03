@@ -15,6 +15,6 @@ The CLI rejects an output that resolves to the source, including symlink and har
 
 ## Report a vulnerability privately
 
-Do not post sensitive examples, credentials or exploitable details in a public issue. Use [GitHub private vulnerability reporting](https://github.com/indianerbande/md2word/security/advisories/new). GitHub restricts the report to the reporter and repository maintainers. Package metadata also lists `md2word@indianerbande.de` as the project contact; do not send confidential attachments there without first agreeing on a protected transfer route.
+Do not post sensitive examples, credentials or exploitable details in a public issue. Use [GitHub private vulnerability reporting](https://github.com/reitboeck/md2word/security/advisories/new). GitHub restricts the report to the reporter and repository maintainers. Package metadata also lists `md2word@indianerbande.de` as the project contact; do not send confidential attachments there without first agreeing on a protected transfer route.
 
 Useful report details include version/commit, operating system, exact command, impact and a minimal synthetic reproduction. This documentation makes no maintenance commitment for older versions, response deadlines or correction packages. [Project status](docs/en/project-status.md) identifies the checked source baseline.

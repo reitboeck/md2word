@@ -12,7 +12,7 @@ Package metadata requires Python 3.9 or newer. The current local check uses Pyth
 Clone the repository or extract its GitHub source archive and open a terminal in the project folder. The Python steps also work without Git in an extracted source archive.
 
 ```shell
-git clone https://github.com/indianerbande/md2word.git
+git clone https://github.com/reitboeck/md2word.git
 cd md2word
 python3 -m venv .venv
 source .venv/bin/activate

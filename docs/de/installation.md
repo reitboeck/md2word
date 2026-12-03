@@ -12,7 +12,7 @@ Die Paketmetadaten verlangen Python 3.9 oder neuer. Der aktuelle lokale Prüflau
 Klonen oder das GitHub-Quellarchiv entpacken und im Projektordner ein Terminal öffnen. Ein Quellarchiv benötigt für die folgenden Python-Schritte kein Git.
 
 ```shell
-git clone https://github.com/indianerbande/md2word.git
+git clone https://github.com/reitboeck/md2word.git
 cd md2word
 python3 -m venv .venv
 source .venv/bin/activate
